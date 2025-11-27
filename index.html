@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Journal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="login-page">
+    <h1>Login / Signup</h1>
+    <div class="auth-container">
+        <input type="text" id="username" placeholder="Enter username" />
+        <input type="password" id="password" placeholder="Enter password" />
+        <button id="login-signup-button">Login / Signup</button>
+    </div>
+</div>
+
+<!-- JOURNAL PAGE -->
+<div id="journal-page" style="display:none;">
+    <div class="top-menu">
+        <button id="view-entries">View Entries</button>
+        <button id="add-entry">New Entry</button>
+        <button id="profile">Profile</button>
+        <button id="logout">Logout</button>
+    </div>
+
+    <h1>My Journal</h1>
+
+    <!-- ENTRY BOX (hidden initially) -->
+    <div id="entry-box" style="display:none;">
+        <textarea id="entry-input" placeholder="Write your journal entry..."></textarea>
+        <button id="voice-entry">🎤 Voice Input</button>
+        <button id="save-entry">Save Entry</button>
+        <p id="mental-health-tip" class="tip"></p>
+    </div>
+
+    <div id="entries" class="journal-entries"></div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div id="profile-page" style="display:none;">
+    <h1>User Profile</h1>
+    <div id="profile-info"></div>
+    <button id="back-to-journal">Back</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
