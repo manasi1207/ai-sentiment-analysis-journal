@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="An offline-first journal with explainable sentiment analysis."><title>Daymark — Sentiment Journal</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar"><div class="brand"><span class="mark">✳</span><span>daymark<span class="dot">.</span><small>YOUR PRIVATE JOURNAL</small></span></div><nav><a href="#compose">Write an entry</a><a href="#insights">Your insights</a><a href="#history">Past entries</a></nav><div class="privacy"><strong>Made for reflection.</strong><p>Entries stay in this browser unless you export them. Voice input uses your browser's speech service.</p></div><button id="export" class="outline">Export my journal</button><label class="outline import">Import entries<input id="import" type="file" accept="application/json" hidden></label></aside>
+  <main><header><div><p class="eyebrow" id="today"></p><h1>Make space for your thoughts.</h1><p class="intro">Write freely, reflect on your words, and notice patterns over time.</p></div><span class="pill">PRIVATE BY DEFAULT</span></header>
+  <section id="insights" class="stats"><article><small>ENTRIES</small><strong id="total">0</strong><p>Recorded reflections</p></article><article><small>POSITIVE</small><strong id="positive">0</strong><p>Positive-language entries</p></article><article><small>SENTIMENT TREND</small><div class="trend" id="trend" aria-label="Sentiment chart"></div><p>Last 12 entries · negative to positive</p></article></section>
+  <div class="workspace">
+  <section id="compose" class="card"><div class="section-head"><div><h2>Today's reflection</h2><p>What's on your mind?</p></div><button id="voice" type="button" class="outline mic">🎙 Voice input</button></div>
+    <form id="journal-form"><label for="entry-title">Title (optional)</label><input id="entry-title" maxlength="120" placeholder="A small moment from today"><label for="entry-text">Your entry</label><textarea id="entry-text" required maxlength="10000" rows="8" placeholder="Today, I felt..."></textarea>
+    <div class="sentiment" id="live"><span class="pill neutral" id="live-label">Neutral</span><span id="live-detail">Write a few words to explore sentiment.</span></div>
+    <div class="actions"><span id="characters">0 / 10,000</span><button class="primary" type="submit">Save reflection</button></div></form><p class="message" id="status" role="status" aria-live="polite"></p>
+  </section>
+  <section id="history" class="card history"><div class="section-head"><div><h2>Past reflections</h2><p>A little record of how things have felt.</p></div></div><div class="filters"><input id="search" placeholder="Search entries" aria-label="Search entries"><select id="filter" aria-label="Filter by sentiment"><option value="">All feelings</option><option value="positive">Positive</option><option value="neutral">Neutral</option><option value="negative">Negative</option></select></div><div id="entries"></div></section>
+  </div><footer>Sentiment is a simple text-language estimate, not a mental-health assessment. Names, sarcasm and context can change its accuracy.</footer></main></div>
+<script type="module" src="app.mjs"></script></body></html>
